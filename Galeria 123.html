@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #032b5f;
+            font-family: Arial, sans-serif;
+        }
+
+        /* NAVBAR FIXA */
+        nav {
+            background-color: #031022;
+            padding: 0px 45px; /* Ajuste de padding para o espaçamento interno */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            width: 100%; 
+            height: 80px;/* Ajuste a largura para 80% (ou o valor que você preferir) */
+            z-index: 1000;
+            left: 50%; /* Centraliza a navbar na tela */
+            transform: translateX(-50%); /* Centraliza a navbar usando transform */
+        }
+
+        .logo-text,
+        header h2 {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* MENU NORMAL */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+            transition: 0.4s;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #000000;
+        }
+
+        /* HAMBURGER */
+        .hamburger {
+            font-size: 32px;
+            color: white;
+            cursor: pointer;
+            display: none;
+            user-select: none;
+            margin-left: 0px; /* Ajuste para mover o hamburger mais para a esquerda */
+            padding-left: 05px; /* Pode ajustar este valor para posicionar como preferir */
+        }
+
+        /* GALERIA */
+        .portfolio {
+            margin-top: 120px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+            margin-top: 140px;
+        }
+
+        .item {
+            background: black;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .item img,
+        video {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .info {
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #000000;
+            border-radius: 3%;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 850px) {
+
+            .hamburger {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                flex-direction: column;
+                background: rgba(0, 0, 0, 0.95);
+                gap: 30px;
+                padding-top: 40px;
+                transition: 0.4s;
+                z-index: 999;
+            }
+
+            nav ul.active {
+                right: 0;
+            }
+
+            nav ul li a {
+                font-size: 22px;
+            }
+
+            .item img,
+            video {
+                height: 230px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>walter paulo chambe</h2>
+
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+        <ul id="menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="sobre.html">Sobre mim</a></li>
+            <li><a href="cv1.html">CV</a></li>
+            <li><a href="Galeria 123.html">Galeria</a></li>
+            <li><a href="projetos.html">Projetos</a></li>
+            <li><a href="Formulario.html">Formulario</a></li>
+        </ul>
+    </nav>
+
+    <!-- GALERIA -->
+    <h2>Minhas fotos</h2>
+
+    <div class="portfolio">
+        <div class="item"><img src="fotos/IMG-20250326-WA0030.jpg"></div>
+        <div class="item"><img src="shet/IMG-20250407-WA0024.jpg"></div>
+        <div class="item"><img src="fotos/IMG-20250326-WA0031.jpg"></div>
+        <div class="item"><img src="shet/IMG-20250325-WA0116 (1).jpg"></div>
+        <div class="item"><img src="fotos/IMG_2025-09-25-16-00-06-345.jpg"></div>
+        <div class="item"><img src="fotos/0491e18dbd54518c83ee97dc77ad7fd5.jpg"></div>
+        <div class="item"><img src="fotos/sao.jpeg"></div>
+        <div class="item"><img src="shet/IMG_2025-11-23-10-25-06-192.jpg"></div>
+        <div class="item"><img src="fotos/Lumii_20240905_171438432.jpg"></div>
+    </div>
+
+    <!-- MOMENTOS -->
+    <h2>Meus momentos</h2>
+
+    <div class="portfolio">
+        <div class="item"><img src="shet/IMG-20250603-WA0028.jpg"></div>
+        <div class="item"><img src="fotos/IMG_17185566541759702.jpg"></div>
+        <div class="item"><img src="shet/541241a614f249d9a29c37ce05b641f8.jpg"></div>
+        <div class="item"><img src="shet/IMG-20251116-WA0000.jpg"></div>
+        <div class="item"><img src="shet/IMG-20250828-WA0008.jpg"></div>
+        <div class="item"><img src="shet/IMG-20250329-WA0034.jpg"></div>
+        <div class="item"><img src="shet/IMG-20250914-WA0011.jpg"></div>
+        <div class="item"><img src="fotos/IMG-20251023-WA0047.jpg"></div>
+        <div class="item"><img src="fotos/DSC07093.JPG"></div>
+        <div class="item"><img src="fotos/IMG-20251023-WA0056.jpg"></div>
+    </div>
+
+    <!-- MÚSICAS -->
+    <h2>Músicas</h2>
+
+    <div class="portfolio">
+        <div class="item">
+            <img src="videos/Captura de tela 2025-11-26 012805.png">
+            <div class="info"><audio controls><source src="videos/Acizzy Broken Bass Rei Adoro Reitor Wataguana   Adoroo.m4a" type="audio/mpeg"></audio></div>
+        </div>
+
+        <div class="item">
+            <img src="videos/Captura de tela 2025-11-26 011927.png">
+            <div class="info"><audio controls><source src="videos/Acizzy X Broken Bass  AYELE _ Ayele EP  K7s _.m4a" type="audio/mpeg"></audio></div>
+        </div>
+
+        <div class="item">
+            <img src="videos/Captura de tela 2025-11-26 012400.png">
+            <div class="info"><audio controls><source src="videos/BROKEN BASS x ACIZZY x SHABBA WONDER x WILMA JOSINA  CONTEUDO.m4a" type="audio/mpeg"></audio></div>
+        </div>
+
+        <div class="item">
+            <img src="videos/Captura de tela 2025-11-26 013423.png">
+            <div class="info"><audio controls><source src="videos/Eu Nasci Assim.m4a" type="audio/mpeg"></audio></div>
+        </div>
+
+        <div class="item">
+            <img src="shet/IMG_20240907_000552.jpg">
+            <div class="info"><audio controls><source src="videos/Broken Bass  A Bala.m4a" type="audio/mpeg"></audio></div>
+        </div>
+    </div>
+    <footer>
+        <p>Desenvolvido por WALTER PAULO CHAMBE © 2025 | Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("active");
+        }
+    </script>
+
+</body>
+
+</html>

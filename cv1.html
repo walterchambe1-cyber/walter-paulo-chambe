@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta http-equiv='X-UA-Compatible' content='IE=edge'>
+<title>Page Title</title>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #077ad3, #134e7c, #005186);
+    background-size: cover;
+    color: #ffffff;
+}
+
+/* NAVBAR */
+nav {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+nav .logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* MENU */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin-left: auto; /* deixa o menu à esquerda e hamburger à direita */
+    transition: 0.4s;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #a8d4ff;
+}
+
+/* HAMBURGER */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    cursor: pointer;
+}
+
+.hamburger div {
+    width: 100%;
+    height: 4px;
+    background-color: white;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* CONTAINER */
+.container {
+    width: 80%;
+    max-width: 1000px;
+    margin: 120px auto;
+    background: #00182e;
+    color: #f8f8f8;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.left, .right {
+    padding: 10px;
+}
+
+.photo {
+    width: 300px;
+    height: 350px;
+    background-image: url(fotos/eu.jpg);
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+h2 {
+    border-left: 5px solid #0e66a1;
+    padding-left: 10px;
+    margin-top: 20px;
+    text-align: justify;
+}
+
+.skill-box span { display: block; margin-bottom: 5px; }
+
+.botao h2 {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #0e66a1;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.botao h2:hover { background-color: #064273; }
+
+/* RESPONSIVIDADE */
+@media (max-width: 850px) {
+    .hamburger { display: flex; }
+
+    nav ul {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        flex-direction: column;
+        background: rgba(0, 0, 0, 0.95);
+        gap: 30px;
+        padding-top: 40px;
+        transition: 0.4s;
+        z-index: 999;
+    }
+
+    nav ul.active { right: 0; }
+
+    nav ul li a { font-size: 20px; }
+
+    .container {
+        grid-template-columns: 1fr;
+        margin: 100px 20px;
+        padding: 30px;
+    }
+
+    .photo { width: 200px; height: 230px; margin: 0 auto 20px auto; }
+}
+
+/* HAMBURGER ANIMAÇÃO */
+.hamburger.active div:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active div:nth-child(2) { opacity: 0; }
+.hamburger.active div:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Meu Currículo</div>
+    <span class="hamburger" onclick="toggleMenu()">☰</span>
+    <ul id="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sobre.html">Sobre mim</a></li>
+        <li><a href="Galeria 123.html">Galeria</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="Formulario.html">Formulario</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="left">
+        <div class="photo"></div>
+        <h2>Informações Pessoais</h2>
+        <p class="info-item"><strong>Nome:</strong> walter paulo chambe</p>
+        <p class="info-item"><strong>Email:</strong> walterchambe1@gmaill.com</p>
+        <p class="info-item"><strong>Telefone:</strong> 852606654</p>
+        <p class="info-item"><strong>Localização:</strong> Maputo, Moçambique</p>
+
+        <h2 id="habilidades">Habilidades</h2>
+        <div class="skill-box">
+            <span>montagem de cabos de internet</span>
+            <span>instalacao de sistemas operativos</span>
+            <span>criacao de google sites </span>
+            <span>manutecao de computadores</span>
+            <span>Trabalho em Equipa</span>
+        </div>
+
+        <h2>Idiomas</h2>
+        <p>Português — Fluente</p>
+        <p>Inglês — Básico</p>
+    </div>
+
+    <div class="right">
+        <h2 id="perfil">Perfil</h2>
+        <p>
+        Profissional dinâmico com experiência em manutenção, instalação de sistemas operativos
+        e hardware. Capacidade de análise técnica, resolução de problemas e
+        trabalho sob pressão.
+        </p>
+
+        <h2 id="experiencia">Experiência Profissional</h2>
+        <p><strong>Técnico de reparacao - ITC</strong><br>
+        2025 - Atual<br>
+        Manutenção elétrica, reparo de máquinas e suporte ao setor operacional.
+        </p>
+
+        <p><strong>Instalador sistemas operacionais - ITC</strong><br>
+        2024 - 2025<br>
+        Instalação de sistemas operacionais, testes, medições e orientação ao cliente.
+        </p>
+
+        <h2 id="formacao">Formação</h2>
+        <p><strong>Curso Técnico de suporte informatico</strong><br>
+        Instituto de transportes e Comunicacoes — 2025</p>
+
+        <a href="cv walter1.docx" target="_blank" class="botao"><h2>CV</h2></a>
+    </div>
+</div>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("menu");
+    const hamburger = document.querySelector(".hamburger");
+    menu.classList.toggle("active");
+    hamburger.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sobre mim</title>
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+        }
+
+        body {
+            background-color: #031022;
+            color: #fbfbfb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 100vh;
+            background-image: url(fotos/layout.jpg);
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 20px;
+            color: rgb(255, 255, 255);
+            height: 100%;
+            text-align: center;
+        }
+
+        .caixa-texto p {
+            width: 300px;
+            padding: 20px;
+            border: 2px solid #f3f3f3;
+            background-color: #f2f2f2;
+            color: #000;
+            margin: 50px auto;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px white;
+            border-color: #fff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            z-index: 100;
+        }
+
+        header h2 {
+            color: #ffffff;
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffffff;
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 80%;
+            max-width: 1200px;
+            margin-top: 100px;
+            gap: 20px;
+        }
+
+        .text-box p {
+            color: #f3f3f3;
+            font-size: 16px;
+            align-items: center;
+            line-height: 1.6;
+            max-width: 400px;
+            margin-bottom: 30px;
+        }
+
+        .image-box {
+            flex: 1;
+            display: flex;
+            justify-content: right;
+        }
+
+        .image-box img {
+            width: 380px;
+            height: 550px;
+            border-radius: 10%;
+            box-shadow: 0 0 30px rgba(250, 255, 255, 0.945);
+            transition: transform 0.4s ease;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            font-size: 32px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        @media (max-width: 820px) {
+            nav ul {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.9);
+                flex-direction: column;
+                gap: 30px;
+                padding-top: 40px;
+                transition: 0.4s;
+                z-index: 999;
+            }
+
+            nav ul.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .text-box h2 {
+                font-size: 28px;
+            }
+
+            .image-box img {
+                width: 250px;
+                height: 350px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>walter paulo chambe</h2>
+
+        <!-- Hamburger Icon -->
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+        <nav>
+            <ul id="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="cv1.html">CV</a></li>
+                <li><a href="Galeria 123.html">Galeria</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="Formulario.html">Formulario</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="text-box">
+            <h2>Sobre Mim</h2>
+            <main>
+                <p>
+                    <big>Gosto muito da área de informática, principalmente de programação,<br>
+                        e tenho grande interesse em aprender novas tecnologias. <br>
+                        O meu sonho é tornar-me um grande informático e desenvolver projetos inovadores.</big>
+                </p>
+            </main>
+        </div>
+        <div class="image-box">
+            <img src="fotos/0491e18dbd54518c83ee97dc77ad7fd5.jpg" alt="Imagem sobre mim">
+        </div>
+    </section>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("active");
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>walter paulo chambe Portfolio</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #031022;
+            color: #fbfbfb;
+            background-image: url(fotos/layout.jpg);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+        }
+
+        header h2 {
+            color: #ffffff;
+            font-size: 20px;
+            letter-spacing: 2px;
+        }
+
+        /* MENU */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #05babd;
+        }
+
+        /* HAMBURGER */
+        .hamburger {
+            display: none;
+            font-size: 32px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 140px;
+            flex-wrap: wrap;
+        }
+
+        .text-box h1 {
+            font-size: 36px;
+            text-align: left;
+        }
+
+        /* FOTO REDONDA RESPONSIVA */
+        .imagem-hover {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background-image: url(fotos/eu.jpg);
+            background-size: cover;
+            background-position: center;
+            transition: 0.5s ease;
+        }
+
+        .imagem-hover:hover {
+            background-image: url(fotos/Lumii_20240905_171438432.jpg);
+        }
+
+        /* SOCIAL BUTTONS */
+        .btn-social {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 8px;
+        }
+
+        .btn-social img {
+            width: 10px;
+            height: 10px;
+            object-fit: cover;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 820px) {
+
+            header {
+                padding: 15px 25px;
+            }
+
+            /* MENU MOBILE */
+            nav ul {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.95);
+                flex-direction: column;
+                gap: 30px;
+                padding-top: 40px;
+                transition: 0.4s;
+                z-index: 999;
+            }
+
+            nav ul.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                margin-top: 150px;
+                gap: 25px;
+            }
+
+            .text-box h1 {
+                text-align: center;
+                font-size: 30px;
+            }
+
+            .imagem-hover {
+                width: 220px;
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>walter paulo chambe</h2>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            ☰
+        </div>
+
+        <nav>
+            <ul id="menu">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="sobre.html">Sobre mim</a></li>
+                <li><a href="cv1.html">CV</a></li>
+                <li><a href="Galeria 123.html">Galeria</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="Formulario.html">Formulario</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="text-box">
+            <h1 class="home-title">
+                <span>Olá! Chamo-me walter paulo chambe</span>
+                <br>
+                <span>Front-end Developer</span>
+            </h1>
+        </div>
+
+        <div class="imagem-hover"></div>
+    </section>
+
+    <footer>
+        <a href="https://wa.me/qr/EIT5F5Q56FUTJ1" class="btn-social">
+            <img src="fotos/whatsapp.png"> WhatsApp
+        </a>
+
+        <a href="https://www.facebook.com/profile.php?id=100086945615479" class="btn-social">
+            <img src="fotos/facebook.png"> Facebook
+        </a>
+
+        <a href="https://www.instagram.com/" class="btn-social">
+            <img src="fotos/IG.jpeg"> Instagram
+        </a>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("active");
+        }
+    </script>
+
+</body>
+</html>
